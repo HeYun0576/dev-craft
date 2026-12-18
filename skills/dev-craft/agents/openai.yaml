@@ -1,0 +1,4 @@
+interface:
+  display_name: "全流程开发与设计"
+  short_description: "从设计到多轮迭代，定位代码、按影响验证并记录项目里程碑"
+  default_prompt: "使用 $dev-craft，结合已有进度和本次需求，高效定位相关代码，完成并验证用户可见的结果。"
