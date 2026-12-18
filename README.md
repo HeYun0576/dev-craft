@@ -47,7 +47,7 @@ npx skills add HeYun0576/dev-craft --skill dev-craft -a codex -g --copy
 | --- | --- | --- |
 | [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/` | 输入 `$dev-craft` 后接需求 |
 | [DSH / DSH Desktop](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.zh.md) | `.agents/skills/` 或 `.dsh/skills/` | 在启用文件系统技能的环境里输入 [`/dev-craft`](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/ui-skill/README.zh.md) |
-| [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) | `.agents/skills/` 或 `.pi/skills/` | `/reload` 后用 `/skill:dev-craft`。个人原生路径是 `~/.pi/agent/skills/` |
+| [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) | `.agents/skills/` 或 `.pi/skills/` | 项目级技能需要先信任该项目。`/reload` 后用 `/skill:dev-craft`。个人原生路径是 `~/.pi/agent/skills/` |
 | [Cursor](https://cursor.com/docs/context/skills) | `.agents/skills/` 或 `.cursor/skills/` | 在 Agent 对话中输入 `/` 查找 `dev-craft` |
 | [VS Code · GitHub Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | `.agents/skills/` 或 `.github/skills/` | 在支持技能的 Agent 会话中输入 `/dev-craft`。个人专用路径是 `~/.copilot/skills/` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | 输入 `/dev-craft` |
@@ -63,7 +63,9 @@ npx skills add HeYun0576/dev-craft --skill dev-craft -a codex -g --copy
 
 ### 确认已加载
 
-在新会话中选中技能，发送「只读检查，告诉我 dev-craft 中多轮修缮和验证分别使用哪份指南，不修改文件」。应能定位到 `references/iterate.md` 和 `references/verify.md`。未发现时先检查工作区、目录层级、重名版本和技能开关，再重新加载会话。
+在新会话中选中技能，发送「只读检查，告诉我 dev-craft 中多轮修缮和验证分别使用哪份指南，不修改文件」。应能定位到 `references/iterate.md` 和 `references/verify.md`。
+
+**已安装却找不到？** 确认当前会话的工作区与安装位置一致，检查目录层级、重名版本和技能开关，再重新加载会话。DSH 的项目目录通常取最近的 Git 仓库根目录。Pi 可能在未信任的项目中忽略本地技能。请先审阅项目内容，只对可信项目允许加载，也可以按需使用个人级安装。
 
 支持读取文件但没有技能菜单的助手，也可以在项目指令中引用本地 `SKILL.md`，让它按需读取相对路径下的指南。只能使用文本对话时，可手动提供相关指南，代码执行、文件读写和渲染仍取决于助手能力。
 
